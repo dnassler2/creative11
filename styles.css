@@ -157,14 +157,18 @@ body {
 
 /* Alternate flat mode (M) */
 .app.mode-flat {
+  --flat-font-size: 16px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 0.9rem;
 }
 
 .app.mode-flat .stage {
   display: block;
+  min-height: auto;
+  flex-shrink: 0;
+  margin-top: auto;
 }
 
 .app.mode-flat .frag-title,
@@ -173,20 +177,20 @@ body {
 .app.mode-flat .frag-text.is-prose,
 .app.mode-flat .frag-notes {
   font-family: var(--font-mono);
-  font-size: clamp(0.8rem, 1.15vw, 0.96rem);
+  font-size: var(--flat-font-size);
   font-weight: 400;
-  line-height: 1.55;
+  line-height: 1.5;
   letter-spacing: 0;
   color: var(--fg);
   max-width: none;
 }
 
 .app.mode-flat .frag-title {
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.35em;
 }
 
 .app.mode-flat .frag-source {
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85em;
 }
 
 .app.mode-flat .frag-body-wrap {
@@ -204,4 +208,6 @@ body {
 .app.mode-flat .footer {
   border-top: none;
   padding-top: 0;
+  flex-shrink: 0;
+  margin-bottom: auto;
 }

@@ -31,12 +31,38 @@ function shuffle(items) {
   return copy;
 }
 
+function fitFlatModeText() {
+  if (!flatMode) return;
+
+  let low = 8;
+  let high = 120;
+  let best = low;
+
+  for (let i = 0; i < 12; i += 1) {
+    const mid = (low + high) / 2;
+    els.app.style.setProperty('--flat-font-size', `${mid.toFixed(2)}px`);
+
+    const fitsHeight = els.app.scrollHeight <= els.app.clientHeight;
+    const fitsWidth = els.app.scrollWidth <= els.app.clientWidth;
+
+    if (fitsHeight && fitsWidth) {
+      best = mid;
+      low = mid;
+    } else {
+      high = mid;
+    }
+  }
+
+  els.app.style.setProperty('--flat-font-size', `${Math.floor(best * 10) / 10}px`);
+}
+
 function renderFragment(frag) {
   els.title.textContent = frag.title || '';
   els.source.textContent = frag.source || '';
   els.text.textContent = frag.text || '';
   els.text.classList.toggle('is-prose', frag.category === 'mathematical_prose');
   els.notes.textContent = frag.notes || '';
+  fitFlatModeText();
 }
 
 function showFragment(nextIndex, { reshuffleOnWrap = false } = {}) {
@@ -108,6 +134,11 @@ function reshuffleNow() {
 function toggleDisplayMode() {
   flatMode = !flatMode;
   els.app.classList.toggle('mode-flat', flatMode);
+  if (flatMode) {
+    fitFlatModeText();
+  } else {
+    els.app.style.removeProperty('--flat-font-size');
+  }
 }
 
 function revealControls() {
@@ -128,6 +159,8 @@ function bindEvents() {
     }
     els.controlsBar.classList.remove('is-visible');
   });
+
+  window.addEventListener('resize', fitFlatModeText);
 
   els.stage.addEventListener('click', () => {
     showFragment(currentIndex + 1, { reshuffleOnWrap: true });
