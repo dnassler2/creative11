@@ -3,6 +3,7 @@ const FADE_MS = 180;
 const IDLE_HIDE_MS = 2000;
 
 const els = {
+  app: document.getElementById('app'),
   stage: document.getElementById('stage'),
   title: document.getElementById('frag-title'),
   source: document.getElementById('frag-source'),
@@ -15,6 +16,7 @@ const els = {
 let fragments = [];
 let currentIndex = 0;
 let autoEnabled = true;
+let flatMode = false;
 let cycleTimer = null;
 let progressRaf = null;
 let cycleStartedAt = 0;
@@ -103,6 +105,11 @@ function reshuffleNow() {
   showFragment(0);
 }
 
+function toggleDisplayMode() {
+  flatMode = !flatMode;
+  els.app.classList.toggle('mode-flat', flatMode);
+}
+
 function revealControls() {
   els.controlsBar.classList.add('is-visible');
   if (idleTimer) {
@@ -141,6 +148,9 @@ function bindEvents() {
     } else if (event.key === 'r' || event.key === 'R') {
       event.preventDefault();
       reshuffleNow();
+    } else if (event.key === 'm' || event.key === 'M') {
+      event.preventDefault();
+      toggleDisplayMode();
     }
   });
 }

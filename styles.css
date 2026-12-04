@@ -154,3 +154,54 @@ body {
     display: none;
   }
 }
+
+/* Alternate flat mode (M) */
+.app.mode-flat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.app.mode-flat .stage {
+  display: block;
+}
+
+.app.mode-flat .frag-title,
+.app.mode-flat .frag-source,
+.app.mode-flat .frag-text,
+.app.mode-flat .frag-text.is-prose,
+.app.mode-flat .frag-notes {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 1.15vw, 0.96rem);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: var(--fg);
+  max-width: none;
+}
+
+.app.mode-flat .frag-title {
+  margin-bottom: 0.35rem;
+}
+
+.app.mode-flat .frag-source {
+  margin-bottom: 0.9rem;
+}
+
+.app.mode-flat .frag-body-wrap {
+  overflow: visible;
+  border-left: none;
+  padding-left: 0;
+}
+
+.app.mode-flat .frag-text,
+.app.mode-flat .frag-text.is-prose {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.app.mode-flat .footer {
+  border-top: none;
+  padding-top: 0;
+}
