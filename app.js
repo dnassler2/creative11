@@ -1,6 +1,7 @@
 const AUTO_INTERVAL_MS = 8500;
 const FADE_MS = 180;
 const IDLE_HIDE_MS = 2000;
+const SWIPE_THRESHOLD_PX = 45;
 
 const els = {
   app: document.getElementById('app'),
@@ -10,6 +11,7 @@ const els = {
   text: document.getElementById('frag-text'),
   notes: document.getElementById('frag-notes'),
   controlsBar: document.querySelector('.controls-bar'),
+  toggleMode: document.getElementById('toggle-mode'),
   progressFill: document.getElementById('progress-fill'),
 };
 
@@ -21,6 +23,9 @@ let cycleTimer = null;
 let progressRaf = null;
 let cycleStartedAt = 0;
 let idleTimer = null;
+let touchStartX = 0;
+let touchStartY = 0;
+let lastSwipeAt = 0;
 
 function shuffle(items) {
   const copy = [...items];
@@ -134,6 +139,8 @@ function reshuffleNow() {
 function toggleDisplayMode() {
   flatMode = !flatMode;
   els.app.classList.toggle('mode-flat', flatMode);
+  els.toggleMode.textContent = flatMode ? 'MODE: FLAT' : 'MODE: DEFAULT';
+  els.toggleMode.setAttribute('aria-pressed', String(flatMode));
   if (flatMode) {
     fitFlatModeText();
   } else {
@@ -153,6 +160,34 @@ function revealControls() {
 
 function bindEvents() {
   window.addEventListener('mousemove', revealControls, { passive: true });
+  window.addEventListener(
+    'touchstart',
+    (event) => {
+      revealControls();
+      if (event.touches.length === 1) {
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+      }
+    },
+    { passive: true },
+  );
+  window.addEventListener(
+    'touchend',
+    (event) => {
+      if (event.changedTouches.length !== 1) return;
+      const dx = event.changedTouches[0].clientX - touchStartX;
+      const dy = event.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        lastSwipeAt = Date.now();
+        if (dx < 0) {
+          showFragment(currentIndex + 1, { reshuffleOnWrap: true });
+        } else {
+          showFragment(currentIndex - 1);
+        }
+      }
+    },
+    { passive: true },
+  );
   document.addEventListener('mouseleave', () => {
     if (idleTimer) {
       clearTimeout(idleTimer);
@@ -162,7 +197,13 @@ function bindEvents() {
 
   window.addEventListener('resize', fitFlatModeText);
 
+  els.toggleMode.addEventListener('click', () => {
+    revealControls();
+    toggleDisplayMode();
+  });
+
   els.stage.addEventListener('click', () => {
+    if (Date.now() - lastSwipeAt < 350) return;
     showFragment(currentIndex + 1, { reshuffleOnWrap: true });
   });
 

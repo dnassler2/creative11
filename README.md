@@ -13,11 +13,11 @@ A minimal, fullscreen creative coding experiment that cycles through 25 formal a
 
 | Input | Action |
 | --- | --- |
-| `Click` / `→` / `Space` / `Enter` | Next fragment |
-| `←` | Previous fragment |
+| `Click` / `Tap` / `Swipe ←` / `→` / `Space` / `Enter` | Next fragment |
+| `Swipe →` / `←` | Previous fragment |
 | `P` | Toggle auto-cycle on/off |
 | `R` | Reshuffle fragments |
-| `M` | Toggle alternate flat display mode |
+| `M` / `MODE` button | Toggle alternate flat display mode |
 
 ## Running Locally
 
