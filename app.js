@@ -1,0 +1,175 @@
+const AUTO_INTERVAL_MS = 8500;
+const FADE_MS = 180;
+const IDLE_HIDE_MS = 2000;
+
+const els = {
+  stage: document.getElementById('stage'),
+  title: document.getElementById('frag-title'),
+  source: document.getElementById('frag-source'),
+  text: document.getElementById('frag-text'),
+  notes: document.getElementById('frag-notes'),
+  controlsBar: document.querySelector('.controls-bar'),
+  progressFill: document.getElementById('progress-fill'),
+};
+
+let fragments = [];
+let currentIndex = 0;
+let autoEnabled = true;
+let cycleTimer = null;
+let progressRaf = null;
+let cycleStartedAt = 0;
+let idleTimer = null;
+
+function shuffle(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function renderFragment(frag) {
+  els.title.textContent = frag.title || '';
+  els.source.textContent = frag.source || '';
+  els.text.textContent = frag.text || '';
+  els.text.classList.toggle('is-prose', frag.category === 'mathematical_prose');
+  els.notes.textContent = frag.notes || '';
+}
+
+function showFragment(nextIndex, { reshuffleOnWrap = false } = {}) {
+  if (!fragments.length) return;
+
+  if (reshuffleOnWrap && nextIndex >= fragments.length) {
+    fragments = shuffle(fragments);
+    currentIndex = 0;
+  } else {
+    currentIndex = (nextIndex + fragments.length) % fragments.length;
+  }
+
+  els.stage.classList.add('is-fading');
+  window.setTimeout(() => {
+    renderFragment(fragments[currentIndex]);
+    els.stage.classList.remove('is-fading');
+  }, FADE_MS);
+
+  resetAutoTimer();
+}
+
+function updateProgress() {
+  if (!autoEnabled) {
+    els.progressFill.style.width = '0%';
+    return;
+  }
+  const elapsed = performance.now() - cycleStartedAt;
+  const pct = Math.min(100, (elapsed / AUTO_INTERVAL_MS) * 100);
+  els.progressFill.style.width = `${pct}%`;
+
+  if (pct < 100) {
+    progressRaf = requestAnimationFrame(updateProgress);
+  }
+}
+
+function resetAutoTimer() {
+  if (cycleTimer) {
+    clearTimeout(cycleTimer);
+    cycleTimer = null;
+  }
+  if (progressRaf) {
+    cancelAnimationFrame(progressRaf);
+    progressRaf = null;
+  }
+
+  if (!autoEnabled || !fragments.length) {
+    els.progressFill.style.width = '0%';
+    return;
+  }
+
+  cycleStartedAt = performance.now();
+  progressRaf = requestAnimationFrame(updateProgress);
+  cycleTimer = window.setTimeout(() => {
+    showFragment(currentIndex + 1, { reshuffleOnWrap: true });
+  }, AUTO_INTERVAL_MS);
+}
+
+function setAutoMode(enabled) {
+  autoEnabled = enabled;
+  resetAutoTimer();
+}
+
+function reshuffleNow() {
+  if (!fragments.length) return;
+  fragments = shuffle(fragments);
+  showFragment(0);
+}
+
+function revealControls() {
+  els.controlsBar.classList.add('is-visible');
+  if (idleTimer) {
+    clearTimeout(idleTimer);
+  }
+  idleTimer = window.setTimeout(() => {
+    els.controlsBar.classList.remove('is-visible');
+  }, IDLE_HIDE_MS);
+}
+
+function bindEvents() {
+  window.addEventListener('mousemove', revealControls, { passive: true });
+  document.addEventListener('mouseleave', () => {
+    if (idleTimer) {
+      clearTimeout(idleTimer);
+    }
+    els.controlsBar.classList.remove('is-visible');
+  });
+
+  els.stage.addEventListener('click', () => {
+    showFragment(currentIndex + 1, { reshuffleOnWrap: true });
+  });
+
+  window.addEventListener('keydown', (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+
+    if (event.key === 'ArrowRight' || event.key === ' ' || event.key === 'Enter') {
+      event.preventDefault();
+      showFragment(currentIndex + 1, { reshuffleOnWrap: true });
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      showFragment(currentIndex - 1);
+    } else if (event.key === 'p' || event.key === 'P') {
+      event.preventDefault();
+      setAutoMode(!autoEnabled);
+    } else if (event.key === 'r' || event.key === 'R') {
+      event.preventDefault();
+      reshuffleNow();
+    }
+  });
+}
+
+async function init() {
+  bindEvents();
+
+  try {
+    const response = await fetch('./reimannHypothesis');
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const data = await response.json();
+    if (!Array.isArray(data) || data.length === 0) {
+      throw new Error('Empty or invalid fragment dataset.');
+    }
+
+    fragments = shuffle(data);
+    currentIndex = 0;
+    renderFragment(fragments[currentIndex]);
+    setAutoMode(true);
+  } catch (err) {
+    els.title.textContent = 'Unable to load proof fragments';
+    els.source.textContent = 'reimannHypothesis';
+    els.text.classList.add('is-prose');
+    els.text.textContent =
+      `Error: ${err.message}. Serve this directory over HTTP (for example: python3 -m http.server 8000) so the browser can fetch ./reimannHypothesis.`;
+    setAutoMode(false);
+  }
+}
+
+init();
