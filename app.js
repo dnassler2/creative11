@@ -6,6 +6,7 @@ const SWIPE_THRESHOLD_PX = 45;
 const els = {
   app: document.getElementById('app'),
   stage: document.getElementById('stage'),
+  bodyWrap: document.querySelector('.frag-body-wrap'),
   title: document.getElementById('frag-title'),
   source: document.getElementById('frag-source'),
   text: document.getElementById('frag-text'),
@@ -61,13 +62,50 @@ function fitFlatModeText() {
   els.app.style.setProperty('--flat-font-size', `${Math.floor(best * 10) / 10}px`);
 }
 
+function fitDefaultModeText() {
+  if (flatMode) return;
+
+  let low = 4;
+  let high = 120;
+  let best = low;
+
+  for (let i = 0; i < 12; i += 1) {
+    const mid = (low + high) / 2;
+    els.app.style.setProperty('--default-text-size', `${mid.toFixed(2)}px`);
+
+    const fitsHeight =
+      els.bodyWrap.scrollHeight <= els.bodyWrap.clientHeight &&
+      els.app.scrollHeight <= els.app.clientHeight;
+    const fitsWidth =
+      els.bodyWrap.scrollWidth <= els.bodyWrap.clientWidth &&
+      els.app.scrollWidth <= els.app.clientWidth;
+
+    if (fitsHeight && fitsWidth) {
+      best = mid;
+      low = mid;
+    } else {
+      high = mid;
+    }
+  }
+
+  els.app.style.setProperty('--default-text-size', `${Math.floor(best * 10) / 10}px`);
+}
+
+function fitText() {
+  if (flatMode) {
+    fitFlatModeText();
+  } else {
+    fitDefaultModeText();
+  }
+}
+
 function renderFragment(frag) {
   els.title.textContent = frag.title || '';
   els.source.textContent = frag.source || '';
   els.text.textContent = frag.text || '';
   els.text.classList.toggle('is-prose', frag.category === 'mathematical_prose');
   els.notes.textContent = frag.notes || '';
-  fitFlatModeText();
+  fitText();
 }
 
 function showFragment(nextIndex, { reshuffleOnWrap = false } = {}) {
@@ -142,9 +180,11 @@ function toggleDisplayMode() {
   els.toggleMode.textContent = flatMode ? 'MODE: FLAT' : 'MODE: DEFAULT';
   els.toggleMode.setAttribute('aria-pressed', String(flatMode));
   if (flatMode) {
+    els.app.style.removeProperty('--default-text-size');
     fitFlatModeText();
   } else {
     els.app.style.removeProperty('--flat-font-size');
+    fitDefaultModeText();
   }
 }
 
@@ -195,7 +235,7 @@ function bindEvents() {
     els.controlsBar.classList.remove('is-visible');
   });
 
-  window.addEventListener('resize', fitFlatModeText);
+  window.addEventListener('resize', fitText);
 
   els.toggleMode.addEventListener('click', () => {
     revealControls();
