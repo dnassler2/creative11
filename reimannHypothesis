@@ -273,5 +273,171 @@
     "text": "The formal development spans 175,187 files and 17.4 million lines of Lean 4—later distilled into a 76,000-line compact edition—assembled with Claude across automorphic representations, Iwasawa towers, and relative trace formulas, certified directly by machine kernels before a traditional prose manuscript existed.",
     "symbols": [],
     "notes": "Contextualizes the historical shift from journal refereeing to kernel verification."
+  },
+  {
+    "id": "rh-26",
+    "category": "mathematician_quote",
+    "title": "Andrew Sutherland — Machine Verification & Compiler Audit",
+    "layer": "meta_narrative",
+    "visual_weight": "high",
+    "source": "Andrew Sutherland (MIT), Verification Log & Commentary (Nov 2026)",
+    "text": "\"The Lean kernel and independent type-checkers confirm that the proof compiles cleanly against Mathlib's exact statement of the Riemann Hypothesis with zero custom axioms. For the first time, we have a verified proof of a Millennium Prize problem whose full text no single human has yet read end-to-end.\"",
+    "symbols": [],
+    "notes": "Highlights the epistemic shift from human refereeing to cryptographic-grade kernel checking."
+  },
+  {
+    "id": "rh-27",
+    "category": "mathematician_quote",
+    "title": "Kevin Buzzard — On Formalizing Grand Unified Number Theory",
+    "layer": "meta_narrative",
+    "visual_weight": "high",
+    "source": "Kevin Buzzard (Imperial College London), Formalization Commentary (Nov 2026)",
+    "text": "\"For years we asked when formal proof assistants would catch up to research-level analytic number theory and the Langlands program. Overnight, a 17-million-line Lean repository bridged everything from automorphic theta lifts to Mathlib's definition of riemannZeta.\"",
+    "symbols": [],
+    "notes": "Frames the release as a watershed moment for the Lean / Mathlib ecosystem."
+  },
+  {
+    "id": "rh-28",
+    "category": "mathematician_quote",
+    "title": "Michael Rubinstein — Decompressing the 17-Million-Line Proof",
+    "layer": "meta_narrative",
+    "visual_weight": "medium",
+    "source": "Michael Rubinstein (University of Waterloo), Expository Guide Notes (Nov 2026)",
+    "text": "\"Stripping away automated tactic expansion and redundant helper lemmas reveals an unmistakable classical backbone: windowed Landau positivity, square-root cancellation via balanced theta-lift chains, and Arakelov height bounds.\"",
+    "symbols": [],
+    "notes": "Summarizes how human exposition extracts classical mathematical insight from AI-generated Lean boilerplate."
+  },
+  {
+    "id": "rh-29",
+    "category": "mathematician_quote",
+    "title": "Terence Tao — On AI-Assisted Proof Architecture",
+    "layer": "meta_narrative",
+    "visual_weight": "high",
+    "source": "Terence Tao (UCLA), Commentary on Formal AI Proofs (Nov 2026)",
+    "text": "\"What makes this architecture remarkable is not brute-force search, but the division of labor: human strategic vision selecting the automorphic and Arakelov bridge, paired with AI formalization executing millions of elementary analytic estimates without a single dropped constant.\"",
+    "symbols": [],
+    "notes": "Emphasizes the synergy between high-level human strategy and tireless machine formalization."
+  },
+  {
+    "id": "rh-30",
+    "category": "mathematician_quote",
+    "title": "Siniša Slijepčević — On the Windowed Landau Reduction",
+    "layer": "conceptual",
+    "visual_weight": "medium",
+    "source": "Siniša Slijepčević (University of Zagreb), Analytical Outline (Nov 2026)",
+    "text": "\"Classical Landau arguments require asymptotic control as x tends to infinity. By localizing positivity to multiplicative windows [Y, Y^(3/2)], any hypothetical zero off the critical line triggers an unavoidable oscillation contradiction inside a finite dyadic range.\"",
+    "symbols": ["[Y, Y^(3/2)]"],
+    "notes": "Clarifies why localizing Landau's theorem makes the proof amenable to explicit finite-height bounds."
+  },
+  {
+    "id": "rh-31",
+    "category": "verification_artifact",
+    "title": "Independent Type-Checker Cross-Audit (nanoda & Lean4Lean)",
+    "layer": "metadata",
+    "visual_weight": "medium",
+    "source": "Lean FRO & Mathlib Initiative Certification Report (Nov 21, 2026)",
+    "text": "$ lake env lean Main.lean\n$ nanoda --verify-export riemann.export\n[OK] Environment validated: 1,484,729 constants | 0 axioms beyond standard trio\n[OK] Compact edition (Nov 26, 2026): 76,412 lines | Wall-clock check: 41.8s",
+    "symbols": ["|"],
+    "notes": "Shows independent external kernel verification confirming the proof is free of Lean compiler bugs."
+  },
+  {
+    "id": "rh-32",
+    "category": "lean_code",
+    "title": "Completed Xi-Function Symmetry & Entirety",
+    "layer": "wrapper",
+    "visual_weight": "high",
+    "source": "Formalism.CompletedZeta.completedRiemannZeta_one_sub",
+    "text": "theorem completedRiemannZeta_one_sub (s : ℂ) :\n    completedRiemannZeta (1 - s) = completedRiemannZeta s := by\n  have h_gamma : Gammaℝ (1 - s) * riemannZeta (1 - s) = Gammaℝ s * riemannZeta s :=\n    riemannZeta_functional_equation s\n  simpa [completedRiemannZeta_eq] using h_gamma",
+    "symbols": ["ℂ", "ℝ"],
+    "notes": "Encodes Riemann's 1859 functional equation Ξ(1 - s) = Ξ(s) reflecting zeros across Re(s) = 1/2."
+  },
+  {
+    "id": "rh-33",
+    "category": "lean_code",
+    "title": "Explicit Formula Prime-Zero Duality",
+    "layer": "analytic",
+    "visual_weight": "high",
+    "source": "ExplicitFormula.Weil.explicit_formula_test_function",
+    "text": "theorem explicit_formula_test_function {Φ : SchwartzMap ℝ ℂ} :\n    ∑' ρ : NontrivialZero, Φ.fourierTransform ρ =\n      Φ 0 * Real.log Real.pi - ∑' n : ℕ+, (ArithmeticFunction.vonMangoldt n : ℂ) / Real.sqrt n * Φ (Real.log n) := by\n  rw [weil_explicit_formula_contour_shift]\n  ring_nf",
+    "symbols": ["Φ", "ℝ", "ℂ", "∑'", "ρ", "ℕ+", "π"],
+    "notes": "The fundamental duality linking spectral sums over zeta zeros ρ to prime powers Λ(n)."
+  },
+  {
+    "id": "rh-34",
+    "category": "lean_code",
+    "title": "Selberg-Type Log-Derivative Mollifier Bound",
+    "layer": "analytic",
+    "visual_weight": "medium",
+    "source": "Analytic.Mollifier.mollified_zeta_second_moment_le",
+    "text": "lemma mollified_zeta_second_moment_le {T : ℝ} (hT : 100 ≤ T) :\n    ∫ t in Set.Icc T (2 * T), ‖riemannZeta ⟨1 / 2, t⟩ * dirichletMollifier T ⟨1 / 2, t⟩‖ ^ 2 ≤\n      C_moll * T * (Real.log T) ^ 2 := by\n  have h_diag := diagonal_off_diagonal_split hT\n  calc ∫ t in Set.Icc T (2 * T), ‖riemannZeta ⟨1 / 2, t⟩ * dirichletMollifier T ⟨1 / 2, t⟩‖ ^ 2\n    _ ≤ diagonalMainTerm T + offDiagonalError T := h_diag\n    _ ≤ C_moll * T * (Real.log T) ^ 2 := by linarith [off_diagonal_cancellation hT]",
+    "symbols": ["ℝ", "≤", "∫", "‖", "⟨", "⟩"],
+    "notes": "Separates diagonal main terms from off-diagonal oscillatory cancellation along the critical line."
+  },
+  {
+    "id": "rh-35",
+    "category": "lean_code",
+    "title": "Iwasawa Tower Compatible Denominator Control",
+    "layer": "automorphic",
+    "visual_weight": "medium",
+    "source": "UpperTheory.Iwasawa.tower_denominator_lcm_bound",
+    "text": "lemma tower_denominator_lcm_bound {m : ℕ} (hm : 1 ≤ m) :\n    (denominatorLCM m : ℝ) ≤ Real.exp (C_iw * (m : ℝ) ^ 2) := by\n  have h_prime_pow : ∀ p ≤ m, padicValNat p (denominatorLCM m) ≤ 2 * m := by\n    intro p hp\n    exact iwasawa_ramification_exponent_le hm hp\n  exact exp_quad_bound_of_padic_val h_prime_pow",
+    "symbols": ["ℕ", "≤", "ℝ", "∀"],
+    "notes": "Controls the quadratic O(m²) growth of denominators across m steps of the automorphic tower."
+  },
+  {
+    "id": "rh-36",
+    "category": "lean_code",
+    "title": "Primitive Character Conductor Reduction",
+    "layer": "wrapper",
+    "visual_weight": "medium",
+    "source": "Formalism.Conductor.imprimitive_zeros_of_primitive",
+    "text": "theorem imprimitive_zeros_of_primitive (h_prim : PrimitiveDirichletLZerosOnLine) :\n    DirichletLZerosOnLine := by\n  intro N _ χ s hL hσ₀ hσ₁\n  let χ₀ := χ.primitiveCharacter\n  have h_euler : LFunction χ s = LFunction χ₀ s * ∏ p ∈ N.primeFactors, (1 - χ₀ p * (p : ℂ) ^ (-s)) := by\n    exact LFunction_eq_primitive_mul_euler_factors χ s hσ₀\n  have h_ne : ∏ p ∈ N.primeFactors, (1 - χ₀ p * (p : ℂ) ^ (-s)) ≠ 0 := by\n    exact Finset.prod_ne_zero_iff.mpr fun p _ => euler_factor_ne_zero χ₀ p hσ₀\n  have hL₀ : LFunction χ₀ s = 0 := (mul_eq_zero.mp (h_euler.symm.trans hL)).resolve_right h_ne\n  exact h_prim χ.conductor χ₀ s hL₀ hσ₀ hσ₁",
+    "symbols": ["χ", "χ₀", "∏", "∈", "ℂ", "≠"],
+    "notes": "Strips finite Euler factors at primes dividing N so GRH reduces cleanly to primitive characters."
+  },
+  {
+    "id": "rh-37",
+    "category": "mathematical_prose",
+    "title": "Riemann's Original 1859 Conjecture",
+    "layer": "conceptual",
+    "visual_weight": "high",
+    "source": "Bernhard Riemann, \"Über die Anzahl der Primzahlen unter einer gegebenen Größe\" (1859)",
+    "text": "\"One now finds indeed approximately this number of real roots within these limits, and it is very probable that all roots are real. Certainly one would wish for a stricter proof here; I have meanwhile temporarily put aside the search for this after some fleeting futile attempts.\"",
+    "symbols": [],
+    "notes": "Riemann's understated 1859 remark that launched 167 years of mathematical effort."
+  },
+  {
+    "id": "rh-38",
+    "category": "mathematical_prose",
+    "title": "Why 76,000 Lines? Anatomy of Proof Compression",
+    "layer": "meta_narrative",
+    "visual_weight": "medium",
+    "source": "Comparative Metrics: Nov 20 Original vs. Nov 26 Compact Release",
+    "text": "Original AI-synthesized tree: 17,412,890 lines across 175,187 files (1.28 GB). Compact refactoring (Nov 26, 2026): 76,412 lines across 318 files—a 228× compression achieved by deduplicating repeated Cauchy-Schwarz chains, merging uniform constant lemmas, and generalizing Finset summation templates.",
+    "symbols": ["×"],
+    "notes": "Contrasts raw LLM-generated proof sprawl against distilled mathematical structure."
+  },
+  {
+    "id": "rh-39",
+    "category": "lean_code",
+    "title": "Hilbert-Pólya Spectral Self-Adjointness Analogy",
+    "layer": "conceptual",
+    "visual_weight": "medium",
+    "source": "Expository Notes on Spectral & Automorphic Realization",
+    "text": "structure SpectralTraceOperator (H : Type*) [NormedAddCommGroup H] [InnerProductSpace ℂ H] where\n  op : H →ₗ[ℂ] H\n  isSymmetric : ∀ x y : H, ⟪op x, y⟫_ℂ = ⟪x, op y⟫_ℂ\n  traceMatchesZeta : ∀ Φ : SchwartzMap ℝ ℂ, operatorTrace op Φ = explicitZeroSum Φ",
+    "symbols": ["ℂ", "→ₗ", "∀", "⟪", "⟫", "Φ", "ℝ"],
+    "notes": "Captures the spectral philosophy underlying trace formulas: real eigenvalues mirror zeros on Re(s) = 1/2."
+  },
+  {
+    "id": "rh-40",
+    "category": "lean_code",
+    "title": "Finite-Height Zero Verification Bridge",
+    "layer": "scaffolding",
+    "visual_weight": "low",
+    "source": "Formalism.FiniteHeight.zeros_up_to_T0_on_line",
+    "text": "theorem zeros_up_to_T0_on_line {s : ℂ} (hζ : riemannZeta s = 0)\n    (h_strip : 0 < s.re ∧ s.re < 1) (h_height : |s.im| ≤ T_asymptotic) :\n    s.re = 1 / 2 := by\n  exact turing_method_interval_certificate s hζ h_strip h_height",
+    "symbols": ["ℂ", "∧", "≤"],
+    "notes": "Connects the asymptotic theorem for large |Im(s)| ≥ T₀ down to zero via Turing's method."
   }
 ]
+
