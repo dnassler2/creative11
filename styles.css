@@ -141,7 +141,7 @@ body {
   white-space: nowrap;
 }
 
-.mode-btn {
+.ctrl-btn {
   background: transparent;
   color: var(--fg);
   border: 1px solid var(--border);
@@ -152,17 +152,30 @@ body {
   padding: 0.2rem 0.55rem;
   cursor: pointer;
   white-space: nowrap;
-  transition: border-color 150ms ease;
+  transition: border-color 150ms ease, color 150ms ease;
 }
 
-.mode-btn:hover {
+.ctrl-btn:hover {
   border-color: var(--fg);
+}
+
+.ctrl-btn.is-paused {
+  color: var(--fg-dim);
 }
 
 @media (max-width: 640px) {
   .frag-text {
     white-space: pre-wrap;
     word-break: break-word;
+  }
+
+  .controls-bar {
+    gap: 0.6rem;
+  }
+
+  .ctrl-btn {
+    font-size: 0.68rem;
+    padding: 0.2rem 0.45rem;
   }
 
   .controls-hint {

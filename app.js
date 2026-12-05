@@ -12,6 +12,7 @@ const els = {
   text: document.getElementById('frag-text'),
   notes: document.getElementById('frag-notes'),
   controlsBar: document.querySelector('.controls-bar'),
+  toggleAuto: document.getElementById('toggle-auto'),
   toggleMode: document.getElementById('toggle-mode'),
   progressFill: document.getElementById('progress-fill'),
 };
@@ -165,6 +166,9 @@ function resetAutoTimer() {
 
 function setAutoMode(enabled) {
   autoEnabled = enabled;
+  els.toggleAuto.textContent = autoEnabled ? 'AUTO: ON' : 'AUTO: OFF';
+  els.toggleAuto.setAttribute('aria-pressed', String(autoEnabled));
+  els.toggleAuto.classList.toggle('is-paused', !autoEnabled);
   resetAutoTimer();
 }
 
@@ -236,6 +240,11 @@ function bindEvents() {
   });
 
   window.addEventListener('resize', fitText);
+
+  els.toggleAuto.addEventListener('click', () => {
+    revealControls();
+    setAutoMode(!autoEnabled);
+  });
 
   els.toggleMode.addEventListener('click', () => {
     revealControls();
